@@ -1,0 +1,49 @@
+{
+  "name": "HomeCue",
+  "shortName": "HomeCue",
+  "tagline": "Home maintenance reminders in your calendar",
+  "description": "Build a home profile, get a seasonal maintenance plan from a local rule engine, and export ICS reminders into any calendar. Mark tasks done and keep a local record. No servers, no accounts, no telemetry, no smart home connection.",
+  "theme": "#57534e",
+  "category": "Productivity",
+  "price": "12",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "gear",
+  "free": { "text": "1 home profile per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$12 once" },
+  "features": [
+    "A local rule engine builds a seasonal maintenance plan from your home profile",
+    "Common systems included: boiler, HVAC filter, smoke battery, roof, gutters",
+    "Next-due dates align to the season and shift when you mark a task done",
+    "Export ICS reminders into any calendar (Google, Apple, Outlook)",
+    "Export the plan as CSV for a paper record",
+    "Local history of homes and completed tasks (IndexedDB)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
+    { "label": "AI", "value": "None in v1 — the plan comes from a local rule engine" },
+    { "label": "Export", "value": "ICS reminders + CSV plan" },
+    { "label": "Price", "value": "$12 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "HomeCue vs home maintenance subscriptions",
+    "headers": ["HomeCue", "Maintenance app"],
+    "rows": [
+      ["$12 once", "$60/year subscription (typical)"],
+      ["ICS into any calendar, local record", "Vendor-locked reminders"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it connect to my smart home?", "a": "No. v1 works from the home profile you enter and a local rule engine. It does not connect to any device, thermostat or dispatching service." },
+    { "q": "Where is my home profile stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us." },
+    { "q": "Does it use AI?", "a": "No. The plan is generated locally by a deterministic rule engine, so it works offline and needs no key." },
+    { "q": "What does Pro cost?", "a": "$12 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + a local rule-engine plan that exports ICS into any calendar, without a per-year subscription or a vendor-locked reminder service.",
+  "keywords": ["home maintenance", "homeowner", "reminder", "household", "maintenance schedule", "hvac filter", "gutters", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "crossLinks": [
+    { "name": "SubWatch (subscription tracking)", "url": "", "note": "link added at release" }
+  ]
+}
