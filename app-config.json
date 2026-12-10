@@ -1,0 +1,42 @@
+{
+  "name": "HomeCue",
+  "modules": ["db", "stats", "csv-export", "limit", "homecue"],
+  "primaryTab": "homecue",
+  "modulesCfg": {
+    "db": {
+      "name": "homecue",
+      "version": 1,
+      "stores": [
+        {
+          "name": "homes",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            { "name": "name", "keyPath": "name" },
+            { "name": "updatedAt", "keyPath": "updatedAt" }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "homes",
+      "metrics": [
+        { "key": "count", "label": "Homes", "op": "count" },
+        { "key": "systems", "label": "Systems", "op": "sum", "field": "systemCount" }
+      ],
+      "table": { "title": "By climate", "columns": ["Climate", "Homes", "Systems"], "rows": "cat", "groupBy": "climate", "sumField": "systemCount" }
+    },
+    "csv-export": {
+      "columns": ["name", "age", "climate", "systemCount", "updatedAt"],
+      "source": "homes",
+      "fileName": "homecue-homes.csv",
+      "jsonFileName": "homecue-homes.json"
+    },
+    "limit": { "prefix": "homecue_home_", "max": 1 }
+  },
+  "about": {
+    "name": "HomeCue",
+    "body": "<p>HomeCue is a local-first home maintenance scheduler for homeowners. Enter a home profile, get a seasonal plan from a local rule engine, export ICS reminders into any calendar, and keep a local record of what you have done. No servers, no accounts, no telemetry, no smart home connection.</p><h3>AI</h3><p>None in v1. The plan is generated locally by a deterministic rule engine, so it works offline and needs no key.</p><h3>Limits</h3><p>Free plan allows 1 home profile per month (soft limit). Pro removes the limit.</p><h3>Scope</h3><p>v1 does not connect to smart home devices or dispatch anyone.</p>"
+  },
+  "vendorFsrs": false
+}
