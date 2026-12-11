@@ -224,7 +224,7 @@ export function makeHomeCue(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Home maintenance</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($12) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($12) \u2014 coming soon</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Add a home</h3>' +
@@ -245,6 +245,8 @@ export function makeHomeCue(config, ctx) {
       '<div class="panel narrow"><h3>Maintenance plans</h3><div data-x="list"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
 
     q('create').addEventListener('click', async () => {
       const status = q('status');
